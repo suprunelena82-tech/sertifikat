@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Вітальна листівка з подарунковим сертифікатом — демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f3efe6;
+    --cream-2:#ece4d4;
+    --olive:#6d7d5c;
+    --olive-deep:#54624a;
+    --gold:#b08a52;
+    --gold-light:#e3cd9e;
+    --text:#4a4238;
+    --text-soft:#8a8072;
+    --paper:#fbf9f4;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{
+    margin:0; padding:0; min-height:100%;
+    font-family:'Montserrat', sans-serif;
+    background: radial-gradient(ellipse at top, #f8f5ee 0%, var(--cream) 45%, var(--cream-2) 100%);
+    color: var(--text);
+    overflow-x:hidden;
+  }
+
+  .glow-orb{ position:fixed; border-radius:50%; filter:blur(70px); opacity:0.35; z-index:0; pointer-events:none; }
+  .glow-1{ width:320px; height:320px; background:var(--gold-light); top:-100px; left:-100px; }
+  .glow-2{ width:340px; height:340px; background:var(--olive); opacity:0.15; bottom:-120px; right:-100px; }
+
+  .fx-layer{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .fx-heart, .spark{
+    position:absolute; opacity:0; color: var(--gold);
+    animation: twinkle ease-in-out forwards;
+  }
+  @keyframes twinkle{
+    0%{ opacity:0; transform:scale(0.4); }
+    35%{ opacity:0.9; transform:scale(1); }
+    100%{ opacity:0; transform:scale(0.5); }
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(10vh) scale(0.6); opacity:0; }
+    12%{ opacity:0.85; }
+    100%{ transform: translateY(-100vh) scale(1); opacity:0; }
+  }
+
+  main{
+    position:relative; z-index:3;
+    min-height:100vh; width:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    padding: 48px 18px 80px;
+  }
+
+  section{ width:100%; display:flex; flex-direction:column; align-items:center; }
+
+  .eyebrow{
+    font-size:0.76rem; letter-spacing:3px; text-transform:uppercase;
+    color: var(--olive-deep); margin-bottom:8px; opacity:0;
+    animation: fadeIn 1s ease forwards; animation-delay:.1s;
+  }
+  h1.title{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size: clamp(1.9rem, 6.5vw, 2.9rem);
+    margin: 0 0 8px;
+    text-align:center;
+    color:#3f4a37;
+    opacity:0;
+    animation: fadeIn 1.1s ease forwards; animation-delay:.25s;
+  }
+  .subtitle{
+    text-align:center; font-size:.95rem; color:var(--text-soft);
+    max-width: 400px; margin: 0 auto 30px; line-height:1.6;
+    opacity:0;
+    animation: fadeIn 1.1s ease forwards; animation-delay:.4s;
+  }
+  @keyframes fadeIn{ to{ opacity:1; } }
+
+  /* ---------- КВІТКА ---------- */
+  .flower-wrap{
+    position:relative;
+    width: min(86vw, 400px);
+    height: min(86vw, 400px);
+    margin: 56px auto 40px;
+    opacity:0;
+    transform: scale(0.85);
+    animation: bloomIn 1.4s cubic-bezier(.2,.9,.25,1) forwards;
+    animation-delay: .55s;
+    transition: opacity .7s ease, max-height .7s ease;
+  }
+  @keyframes bloomIn{
+    0%{ opacity:0; transform: scale(0.6) rotate(-10deg); }
+    100%{ opacity:1; transform: scale(1) rotate(0deg); }
+  }
+  .flower-wrap.hidden{
+    opacity:0; max-height:0; overflow:hidden; margin:0; pointer-events:none;
+  }
+
+  .petal-btn{
+    position:absolute;
+    bottom:50%; left:50%;
+    width: 38%; height: 56%;
+    margin-left: -19%;
+    transform-origin: 50% 100%;
+    background: transparent;
+    border:none; padding:0; cursor:pointer;
+    display:flex; align-items:flex-start; justify-content:center;
+    animation: sway 5.5s ease-in-out infinite;
+  }
+  .petal-btn:nth-child(1){ transform: rotate(0deg); animation-delay:0s; }
+  .petal-btn:nth-child(2){ transform: rotate(60deg); animation-delay:.3s; }
+  .petal-btn:nth-child(3){ transform: rotate(120deg); animation-delay:.6s; }
+  .petal-btn:nth-child(4){ transform: rotate(180deg); animation-delay:.9s; }
+  .petal-btn:nth-child(5){ transform: rotate(240deg); animation-delay:1.2s; }
+  .petal-btn:nth-child(6){ transform: rotate(300deg); animation-delay:1.5s; }
+  @keyframes sway{
+    0%,100%{ filter: brightness(1); }
+    50%{ filter: brightness(1.04); }
+  }
+
+  .petal-shape{
+    width: 100%; height:100%;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: linear-gradient(160deg, var(--gold-light) 0%, var(--gold) 100%);
+    box-shadow: 0 6px 18px rgba(176,138,82,0.3);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+  }
+  .petal-btn:active .petal-shape,
+  .petal-btn.opened .petal-shape{
+    transform: scale(1.08);
+  }
+  .petal-btn.opened .petal-shape{
+    background: linear-gradient(160deg, var(--olive) 0%, var(--olive-deep) 100%);
+    box-shadow: 0 0 24px rgba(109,125,92,0.5);
+  }
+  .petal-btn:focus-visible .petal-shape{
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+  }
+  .petal-dot{
+    position:absolute; bottom: 6px; left:50%; transform: translateX(-50%);
+    width: 7px; height:7px; border-radius:50%;
+    background: rgba(255,255,255,0.9);
+    opacity:0; transition: opacity .3s ease;
+  }
+  .petal-btn.opened .petal-dot{ opacity:1; }
+
+  .flower-center{
+    position:absolute; top:50%; left:50%;
+    width: 38%; height:38%;
+    transform: translate(-50%,-50%);
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fffdf9, var(--cream-2) 70%);
+    box-shadow: 0 0 0 6px rgba(255,255,255,0.55), 0 8px 26px rgba(176,138,82,0.35);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    padding: 10%;
+  }
+  .flower-center span{
+    font-family:'Playfair Display', serif;
+    font-size: clamp(0.75rem, 3vw, 1rem);
+    color:#8a6d3b;
+    font-weight:500;
+    line-height:1.35;
+  }
+
+  .progress{
+    font-size: .85rem;
+    color: var(--text-soft);
+    letter-spacing:.5px;
+    margin-top: 8px;
+    opacity:0;
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 1.6s;
+  }
+
+  .main-btn{
+    margin-top: 30px;
+    border:none; cursor:pointer;
+    background: linear-gradient(135deg, var(--olive), var(--olive-deep));
+    color:#fff; font-family:'Montserrat',sans-serif; font-weight:600;
+    font-size: 1rem; letter-spacing:.3px;
+    padding: 15px 34px; border-radius:50px;
+    box-shadow: 0 14px 30px rgba(84,98,74,0.35);
+    display:none;
+  }
+  .main-btn.show{ display:inline-block; animation: fadeInUp .8s ease forwards, pulseBtn 2.2s ease-in-out infinite 1s; }
+  @keyframes fadeInUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes pulseBtn{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.045); } }
+
+  /* ---------- Модалка побажання ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:20;
+    background: rgba(74,66,56,0.28);
+    backdrop-filter: blur(3px);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition: opacity .4s ease, visibility .4s ease;
+    padding: 20px;
+  }
+  .overlay.active{ opacity:1; visibility:visible; pointer-events:auto; }
+  .wish-card{
+    background: linear-gradient(180deg, #fffdfb, var(--cream-2));
+    border-radius: 26px;
+    max-width: 380px; width:100%;
+    padding: 34px 26px 28px;
+    text-align:center;
+    box-shadow: 0 30px 60px rgba(74,66,56,0.25);
+    transform: translateY(24px) scale(0.94);
+    opacity:0;
+    transition: transform .45s cubic-bezier(.2,.9,.25,1), opacity .45s ease;
+    border: 1px solid rgba(176,138,82,0.35);
+  }
+  .overlay.active .wish-card{ transform: translateY(0) scale(1); opacity:1; }
+  .wish-icon{ font-size:2.4rem; margin-bottom:10px; display:block; }
+  .wish-title{
+    font-family:'Playfair Display', serif;
+    font-size:1.3rem; color:#3f4a37; margin:0 0 12px; font-weight:700;
+  }
+  .wish-text{ font-size:.98rem; line-height:1.65; color:var(--text); margin:0 0 22px; }
+  .close-btn{
+    border:none; cursor:pointer; background: transparent;
+    color: var(--olive-deep); font-weight:600; font-size:.92rem;
+    padding: 10px 22px; border-radius:50px;
+    border: 1.5px solid var(--olive-deep);
+    transition: background .25s ease, color .25s ease;
+  }
+  .close-btn:hover{ background: var(--olive-deep); color:#fff; }
+
+  /* ---------- КОНВЕРТ + СЕРТИФІКАТ ---------- */
+  .gift-section{
+    margin-top: 10px;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition: opacity .8s ease .1s, max-height .8s ease;
+  }
+  .gift-section.visible{ opacity:1; max-height:1400px; }
+
+  .envelope-stage{
+    position:relative;
+    width: min(88vw, 380px);
+    height: min(64vw, 260px);
+    margin: 6px auto 0;
+  }
+  .envelope{
+    position:relative; width:100%; height:100%;
+    cursor:pointer;
+    filter: drop-shadow(0 18px 30px rgba(90,70,40,0.18));
+  }
+  .env-body{
+    position:absolute; inset:0;
+    background: linear-gradient(160deg, var(--paper), #f1ead9);
+    border-radius: 10px;
+    border: 1px solid rgba(176,138,82,0.35);
+    overflow:hidden;
+  }
+  .env-shadow-fold{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(135deg, transparent 49.5%, rgba(120,95,55,0.10) 50%, transparent 50.5%),
+      linear-gradient(-135deg, transparent 49.5%, rgba(120,95,55,0.10) 50%, transparent 50.5%);
+  }
+  .env-flap{
+    position:absolute; top:0; left:0; right:0; height:62%;
+    background: linear-gradient(160deg, #efe6d2, var(--gold-light));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 1s cubic-bezier(.4,0,.2,1);
+    z-index:5;
+    border-bottom: 1px solid rgba(176,138,82,0.25);
+  }
+  .envelope.open .env-flap{ transform: rotateX(180deg); }
+  .env-seal{
+    position:absolute; top:38%; left:50%; transform:translate(-50%,-50%);
+    width:52px; height:52px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 6px 14px rgba(120,90,40,0.35);
+    z-index:6;
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .env-seal span{ font-family:'Playfair Display', serif; font-size:1.2rem; color:#fff; font-style:italic; }
+  .envelope.open .env-seal{ opacity:0; transform:translate(-50%,-50%) scale(0.4); }
+  .env-hint{
+    position:absolute; bottom:-34px; left:0; right:0; text-align:center;
+    font-size:.85rem; color:var(--text-soft); letter-spacing:.4px;
+    transition: opacity .4s ease;
+  }
+  .envelope.open .env-hint{ opacity:0; }
+
+  .letter{
+    position:absolute; left:50%; bottom:8%;
+    width:88%;
+    transform: translate(-50%, 10%) scale(0.92);
+    border-radius:10px;
+    box-shadow: 0 20px 40px rgba(90,70,40,0.22);
+    z-index:3;
+    opacity:0;
+    transition: transform 1.1s cubic-bezier(.2,.85,.3,1) .35s, opacity .6s ease .35s;
+    overflow:hidden;
+    background: var(--paper);
+    border: 1px solid rgba(176,138,82,0.3);
+  }
+  .envelope.open .letter{ transform: translate(-50%, -34%) scale(1.02); opacity:1; }
+
+  /* ---------- Сам сертифікат (HTML, без фото/фото-даних) ---------- */
+  .certificate{
+    padding: 26px 20px 22px;
+    text-align:center;
+    background: linear-gradient(160deg, #fffdf8, #f6f0e2);
+  }
+  .cert-brand{
+    font-family:'Playfair Display', serif; font-style:italic;
+    font-size: 1.1rem; color: var(--olive-deep); margin-bottom:4px; letter-spacing:.5px;
+  }
+  .cert-line{ width:40px; height:2px; background:var(--gold); margin: 6px auto 14px; }
+  .cert-title{
+    font-family:'Playfair Display', serif; font-weight:700;
+    font-size: 1.15rem; letter-spacing:2px; text-transform:uppercase;
+    color:#3f4a37; margin: 0 0 10px;
+  }
+  .cert-for{ font-size:.85rem; color:var(--text-soft); margin-bottom:2px; }
+  .cert-name{
+    font-family:'Playfair Display', serif; font-style:italic;
+    font-size:1.15rem; color:#3f4a37; margin-bottom:16px;
+  }
+  .cert-service-label{ font-size:.8rem; color:var(--text-soft); }
+  .cert-service{
+    font-family:'Playfair Display', serif; font-style:italic;
+    font-size:1.05rem; color: var(--olive-deep); margin: 4px 0 16px;
+  }
+  .cert-footer{ font-size:.72rem; color:var(--text-soft); letter-spacing:.4px; }
+
+  /* ---------- Форма email ---------- */
+  .claim-section{
+    width: min(92vw, 420px);
+    margin-top: 44px;
+    text-align:center;
+  }
+  .claim-title{
+    font-family:'Playfair Display', serif;
+    font-size:1.25rem; color:#3f4a37; margin: 0 0 8px; font-weight:600;
+  }
+  .claim-sub{ font-size:.88rem; color:var(--text-soft); margin:0 0 20px; line-height:1.55; }
+  .claim-form{ display:flex; flex-direction:column; gap:12px; }
+  .claim-form input{
+    width:100%; padding: 14px 18px; border-radius: 50px;
+    border: 1.5px solid rgba(176,138,82,0.4);
+    background: var(--paper);
+    font-family:'Montserrat', sans-serif; font-size: 0.95rem; color: var(--text);
+    outline:none;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .claim-form input:focus{ border-color: var(--olive); box-shadow: 0 0 0 3px rgba(109,125,92,0.15); }
+  .claim-form button{
+    border:none; cursor:pointer;
+    background: linear-gradient(135deg, var(--olive), var(--olive-deep));
+    color:#fff; font-family:'Montserrat',sans-serif; font-weight:600;
+    font-size:0.98rem; letter-spacing:.3px;
+    padding: 15px 30px; border-radius:50px;
+    box-shadow: 0 12px 26px rgba(84,98,74,0.35);
+    transition: transform .2s ease;
+  }
+  .claim-form button:active{ transform: scale(0.97); }
+  .claim-error{ font-size:.82rem; color:#b1573f; min-height:1.1em; margin-top:-2px; }
+
+  .success-box{
+    display:none; padding: 26px 22px; border-radius: 18px;
+    background: linear-gradient(160deg, #fdfbf6, var(--cream-2));
+    border: 1px solid rgba(176,138,82,0.3);
+  }
+  .success-box.show{ display:block; animation: fadeIn .7s ease; }
+  .success-icon{ font-size:2.2rem; margin-bottom:8px; display:block; }
+  .success-title{ font-family:'Playfair Display', serif; font-size:1.15rem; color:#3f4a37; margin:0 0 8px; font-weight:600; }
+  .success-text{ font-size:.88rem; color:var(--text-soft); line-height:1.6; margin:0; }
+
+  .demo-badge{
+    margin-top: 44px;
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    letter-spacing: .4px;
+    text-align:center;
+    max-width: 380px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px dashed rgba(176,138,82,0.4);
+    opacity:0;
+    animation: fadeIn 1s ease forwards; animation-delay: .7s;
+  }
+
+  @media (min-width:900px){
+    main{ padding-top:64px; max-width:720px; margin:0 auto; }
+    .title{ font-size: 3.2rem; }
+    .subtitle{ font-size:1.08rem; max-width:480px; }
+    .flower-wrap{ width:480px; height:480px; }
+    .envelope-stage{ width:460px; height:315px; }
+    .claim-section{ width:460px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb glow-1"></div>
+<div class="glow-orb glow-2"></div>
+<div class="fx-layer" id="fxLayer"></div>
+
+<main>
+  <section id="introSection">
+    <div class="eyebrow">Демо · Приклад для портфоліо</div>
+    <h1 class="title">Для вас — особливий момент</h1>
+    <p class="subtitle">Торкніться пелюсток квітки, щоб відкрити побажання — а після цього на вас чекає ще один сюрприз 🌿</p>
+
+    <div class="flower-wrap" id="flowerWrap">
+      <button class="petal-btn" data-key="love" aria-label="Пелюстка: Тепло"><span class="petal-shape"><span class="petal-dot"></span></span></button>
+      <button class="petal-btn" data-key="joy" aria-label="Пелюстка: Радість"><span class="petal-shape"><span class="petal-dot"></span></span></button>
+      <button class="petal-btn" data-key="dreams" aria-label="Пелюстка: Натхнення"><span class="petal-shape"><span class="petal-dot"></span></span></button>
+      <button class="petal-btn" data-key="light" aria-label="Пелюстка: Світло"><span class="petal-shape"><span class="petal-dot"></span></span></button>
+      <button class="petal-btn" data-key="care" aria-label="Пелюстка: Турбота"><span class="petal-shape"><span class="petal-dot"></span></span></button>
+      <button class="petal-btn" data-key="gratitude" aria-label="Пелюстка: Вдячність"><span class="petal-shape"><span class="petal-dot"></span></span></button>
+      <div class="flower-center"><span>Торкніться пелюсток</span></div>
+    </div>
+
+    <div class="progress" id="progressText">Відкрито побажань: 0 / 6</div>
+    <button class="main-btn" id="mainBtn">🎁 Відкрити головний подарунок</button>
+  </section>
+
+  <section class="gift-section" id="giftSection">
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Відкрити конверт із подарунком">
+        <div class="letter">
+          <div class="certificate">
+            <div class="cert-brand">LUMORA</div>
+            <div class="cert-line"></div>
+            <div class="cert-title">Подарунковий сертифікат</div>
+            <div class="cert-for">для</div>
+            <div class="cert-name">Дорогої Клієнтки</div>
+            <div class="cert-service-label">на послугу</div>
+            <div class="cert-service">SPA-програма «Тиша та спокій», 90 хв</div>
+            <div class="cert-footer">Дійсний протягом 6 місяців · lumora-studio.example</div>
+          </div>
+        </div>
+        <div class="env-body"><div class="env-shadow-fold"></div></div>
+        <div class="env-flap"></div>
+        <div class="env-seal"><span>L</span></div>
+      </div>
+      <div class="env-hint">Натисніть, щоб відкрити</div>
+    </div>
+
+    <div class="claim-section" id="claimSection">
+      <h2 class="claim-title">Отримати сертифікат на пошту</h2>
+      <p class="claim-sub">Залиште email — і ми надішлемо вам цей сертифікат (у демо-версії лист не надсилається насправді)</p>
+
+      <form class="claim-form" id="claimForm">
+        <input type="email" id="emailInput" placeholder="Ваш email" required autocomplete="email" inputmode="email">
+        <div class="claim-error" id="claimError"></div>
+        <button type="submit">💌 Отримати сертифікат</button>
+      </form>
+
+      <div class="success-box" id="successBox">
+        <span class="success-icon">🌿</span>
+        <h3 class="success-title">Дякуємо!</h3>
+        <p class="success-text" id="successText"></p>
+      </div>
+    </div>
+  </section>
+
+  <p class="demo-badge">Це демонстраційний приклад листівки: квітка з побажаннями → конверт із сертифікатом → форма отримання на email. Реальна відправка листа підключається окремо (через EmailJS або подібний сервіс) під конкретний бренд і продукт.</p>
+</main>
+
+<div class="overlay" id="wishOverlay" role="dialog" aria-modal="true">
+  <div class="wish-card">
+    <span class="wish-icon" id="wishIcon">💛</span>
+    <h2 class="wish-title" id="wishTitle"></h2>
+    <p class="wish-text" id="wishText"></p>
+    <button class="close-btn" id="wishClose">Повернутися до квітки</button>
+  </div>
+</div>
+
+<script>
+const wishes = {
+  love:      { icon:'💛', title:'ТЕПЛО', text:'Нехай кожен день буде наповнений теплом близьких людей і щирими словами.' },
+  joy:       { icon:'✨', title:'РАДІСТЬ', text:'Бажаємо знаходити привід для радості навіть у найпростіших моментах.' },
+  dreams:    { icon:'🌸', title:'НАТХНЕННЯ', text:'Нехай натхнення приходить саме тоді, коли воно найбільше потрібне.' },
+  light:     { icon:'☀️', title:'СВІТЛО', text:'Хай кожен новий день буде трохи світлішим і легшим за попередній.' },
+  care:      { icon:'🌿', title:'ТУРБОТА', text:'Не забувайте піклуватись і про себе так само дбайливо, як про інших.' },
+  gratitude: { icon:'⭐', title:'ВДЯЧНІСТЬ', text:'Нехай у житті буде багато миттєвостей, за які хочеться сказати "дякую".' }
+};
+
+const petals = document.querySelectorAll('.petal-btn');
+const wishOverlay = document.getElementById('wishOverlay');
+const wishIcon = document.getElementById('wishIcon');
+const wishTitle = document.getElementById('wishTitle');
+const wishText = document.getElementById('wishText');
+const wishClose = document.getElementById('wishClose');
+const progressText = document.getElementById('progressText');
+const mainBtn = document.getElementById('mainBtn');
+const flowerWrap = document.getElementById('flowerWrap');
+const introSection = document.getElementById('introSection');
+const giftSection = document.getElementById('giftSection');
+const fxLayer = document.getElementById('fxLayer');
+
+let openedCount = 0;
+const openedSet = new Set();
+
+function openWish(key, btn){
+  const w = wishes[key];
+  wishIcon.textContent = w.icon;
+  wishTitle.textContent = w.title;
+  wishText.textContent = w.text;
+  wishOverlay.classList.add('active');
+
+  if(!openedSet.has(key)){
+    openedSet.add(key);
+    openedCount++;
+    btn.classList.add('opened');
+    progressText.textContent = `Відкрито побажань: ${openedCount} / 6`;
+    spawnBurst(btn);
+    if(openedCount === 6){
+      progressText.textContent = 'Усі побажання відкрито! 🌿';
+      mainBtn.classList.add('show');
+    }
+  }
+}
+petals.forEach(btn => btn.addEventListener('click', () => openWish(btn.dataset.key, btn)));
+wishClose.addEventListener('click', () => wishOverlay.classList.remove('active'));
+wishOverlay.addEventListener('click', (e) => { if(e.target === wishOverlay) wishOverlay.classList.remove('active'); });
+
+function spawnBurst(fromEl){
+  const rect = fromEl.getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top + rect.height/2;
+  for(let i=0;i<5;i++){
+    const heart = document.createElement('div');
+    heart.className = 'fx-heart';
+    heart.textContent = '✦';
+    heart.style.left = (cx + (Math.random()*40-20)) + 'px';
+    heart.style.top = cy + 'px';
+    heart.style.fontSize = (10 + Math.random()*8) + 'px';
+    heart.style.animation = `floatUp ${2.2 + Math.random()*1.2}s linear forwards`;
+    fxLayer.appendChild(heart);
+    setTimeout(()=>heart.remove(), 4000);
+  }
+}
+
+mainBtn.addEventListener('click', () => {
+  flowerWrap.classList.add('hidden');
+  mainBtn.style.display = 'none';
+  progressText.style.display = 'none';
+  giftSection.classList.add('visible');
+  giftSection.scrollIntoView({ behavior:'smooth', block:'start' });
+});
+
+const envelope = document.getElementById('envelope');
+const claimForm = document.getElementById('claimForm');
+const emailInput = document.getElementById('emailInput');
+const claimError = document.getElementById('claimError');
+const successBox = document.getElementById('successBox');
+const successText = document.getElementById('successText');
+
+function openEnvelope(){
+  if(envelope.classList.contains('open')) return;
+  envelope.classList.add('open');
+}
+envelope.addEventListener('click', openEnvelope);
+envelope.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEnvelope(); } });
+
+function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+claimForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const email = emailInput.value.trim();
+  claimError.textContent = '';
+  if(!isValidEmail(email)){
+    claimError.textContent = 'Введіть, будь ласка, коректну електронну адресу';
+    return;
+  }
+  /* Демо-режим: реальна відправка листа підключається окремо (EmailJS/аналог) під конкретний проєкт */
+  claimForm.style.display = 'none';
+  successText.textContent = `Демо-режим: у реальному проєкті сертифікат буде надіслано на ${email}.`;
+  successBox.classList.add('show');
+});
+</script>
+
+</body>
+</html>
